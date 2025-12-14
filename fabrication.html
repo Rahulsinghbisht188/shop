@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fabrication Welding E-Commerce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .product input {
+      width: 60px;
+      margin: 5px;
+      padding: 5px;
+    }
+    .product button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .product button:hover {
+      background: #0056b3;
+    }
+
+    #cart {
+      padding: 30px;
+      background: #fff;
+      max-width: 800px;
+      margin: auto;
+      margin-bottom: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+    tfoot td {
+      font-weight: bold;
+      background: #f9f9f9;
+    }
+    #checkout-btn {
+      background: green;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    #checkout-btn:hover {
+      background: darkgreen;
+    }
+    footer {
+        background:#111;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:40px;
+      }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mai Bhagirathi Steel & Fabrication Works</h1>
+  <p>Custom welding and fabrication for railing, doors, windows & stairs</p>
+</header>
+
+<section id="products" class="products">
+  <div class="product">
+    <img src="a.jpeg" alt="Railing">
+    <h3>Railing</h3>
+    <p>Price: ₹1500/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="1" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Railing', 1500)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="b.jpeg" alt="Window">
+    <h3>Window</h3>
+    <p>Price: ₹2000/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="1" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Window', 2000)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="c1.jpeg" alt="Door">
+    <h3>Door</h3>
+    <p>Price: ₹2500/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="2" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Door', 2500)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="d.jpeg" alt="Stair">
+    <h3>Stair</h3>
+    <p>Price: ₹4000/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="2" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Stair', 4000)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="e1.jpeg" alt="Roof">
+    <h3>Roof</h3>
+    <p>Price: ₹4000/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="2" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Stair', 4000)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="f.webp" alt="Roof">
+    <h3>Shuttering</h3>
+    <p>Price: ₹4000/square meter</p>
+    <label>Length (m): <input type="number" class="length" value="2" min="1"></label><br>
+    <label>Width (m): <input type="number" class="width" value="1" min="1"></label><br>
+    <button onclick="calculateAndAdd(this, 'Stair', 4000)">Add to Cart</button>
+  </div>
+</section>
+
+<section id="cart">
+  <h2>Your Shopping Cart</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Size (L×W)</th>
+        <th>Area (m²)</th>
+        <th>Rate</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="cart-body"></tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" style="text-align:right;">Total Amount:</td>
+        <td id="total-cost">₹0</td>
+      </tr>
+    </tfoot>
+  </table>
+  <button id="checkout-btn" onclick="checkout()">Cashout</button>
+</section>
+
+<section>
+    <center><a href="file:///C:/Users/User/Desktop/html/shop/minor.html" class="home-button">Home</a></center>
+</section>
+
+<footer>
+    <p>&copy; 2025 Mai Bhagirathi Steel & Fabrication Works. All Rights Reserved.</p>
+  </footer>
+
+<script>
+  const cart = [];
+  const cartBody = document.getElementById('cart-body');
+  const totalCost = document.getElementById('total-cost');
+
+  function calculateAndAdd(button, name, rate) {
+    const parent = button.parentElement;
+    const length = parseFloat(parent.querySelector('.length').value);
+    const width = parseFloat(parent.querySelector('.width').value);
+    const area = (length * width).toFixed(2);
+    const total = Math.round(area * rate);
+    const item = {
+      name,
+      size: `${length} × ${width}`,
+      area,
+      rate,
+      total
+    };
+    cart.push(item);
+    renderCart();
+  }
+
+  function renderCart() {
+    cartBody.innerHTML = '';
+    let grandTotal = 0;
+    cart.forEach(item => {
+      grandTotal += item.total;
+      cartBody.innerHTML += `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.size}</td>
+          <td>${item.area}</td>
+          <td>₹${item.rate}</td>
+          <td>₹${item.total}</td>
+        </tr>
+      `;
+    });
+    totalCost.textContent = `₹${grandTotal}`;
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert('Cart is empty!');
+      return;
+    }
+
+    let summary = 'Order Summary:\n\n';
+    let total = 0;
+    cart.forEach(item => {
+      summary += `${item.name} - ${item.size} m = ₹${item.total}\n`;
+      total += item.total;
+    });
+    summary += `\nTotal: ₹${total}\n\nThank you for your order!`;
+
+    alert(summary);
+    cart.length = 0;
+    renderCart();
+  }
+</script>
+
+</body>
+</html>
