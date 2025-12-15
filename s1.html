@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mai Bhagirathi Steel And Fabrication Worker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#f4f4f4;color:#333}
+
+header{background:#222;color:#fff;padding:20px;text-align:center}
+footer{background:#111;color:#aaa;text-align:center;padding:10px}
+
+nav{
+  background:#444;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:10px
+}
+nav a,nav button{
+  color:#fff;
+  background:none;
+  border:none;
+  font-weight:bold;
+  cursor:pointer
+}
+nav input{
+  padding:6px;
+  border-radius:4px;
+  border:none;
+  width:180px
+}
+
+section{padding:30px}
+.hidden{display:none}
+
+/* ===== HERO SLIDER ===== */
+.hero-slider{position:relative;height:400px;overflow:hidden;padding:0}
+.slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1s;
+}
+.slide.active{opacity:1}
+.slide-content{
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px
+}
+
+.product{
+  background:#fff;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,.1)
+}
+
+.product img{
+  width:100%;
+  height:150px;
+  object-fit:cover
+}
+
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  background:#007bff;
+  color:#fff;
+  border:none;
+  border-radius:5px
+}
+button:hover{background:#0056b3}
+#checkout-btn{background:green}
+
+table{
+  width:100%;
+  background:#fff;
+  border-collapse:collapse
+}
+th,td{
+  padding:10px;
+  border:1px solid #ddd;
+  text-align:center
+}
+th{background:#eee}
+
+input,select{
+  padding:8px;
+  margin:5px;
+  width:250px
+}
+/* ===== CONTACT ===== */
+.contact{
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Mai Bhagirathi Steel And Fabrication Worker</h1>
+<p id="userStatus">Not Logged In</p>
+</header>
+
+<!-- NAV -->
+<nav>
+<a onclick="showSection('products')">Products</a>
+<a onclick="showSection('cart')">Cart</a>
+<a onclick="showSection('login')" id="loginLink">Login</a>
+<a onclick="showSection('signup')" id="signupLink">Signup</a>
+<a onclick="showSection('admin')" id="adminLink" class="hidden">Admin</a>
+
+<input type="text" id="searchBox" placeholder="Search product..."
+onkeyup="searchProducts()">
+
+<button onclick="logout()">Logout</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero-slider">
+  <div class="slide active" style="background-image:url('19.jpg')">
+    <div class="slide-content">
+      <h2>Custom Steel Fabrication</h2>
+      <p>High-quality steel products</p>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('7.jpg')">
+    <div class="slide-content">
+      <h2>Expert Welding Services</h2>
+      <p>Reliable welding work</p>
+    </div>
+  </div>
+  <div class="slide" style="background-image: url('21.jpg');">
+    <div class="slide-content">
+      <h2>Construction Materials</h2>
+      <p>We supply bricks, cement and blocks</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+<h2>Login</h2>
+<input id="loginEmail" placeholder="Email"><br>
+<input id="loginPass" type="password" placeholder="Password"><br>
+<button onclick="sendOTP()">Send OTP</button><br>
+<input id="otpInput" placeholder="Enter OTP"><br>
+<button onclick="verifyOTP()">Verify & Login</button>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup" class="hidden">
+<h2>Create Account</h2>
+<input id="name" placeholder="Name"><br>
+<input id="email" placeholder="Email"><br>
+<input id="contact" placeholder="Contact Number"><br>
+<input id="password" type="password" placeholder="Password"><br>
+<button onclick="signup()">Signup</button>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+<div class="product">
+  <img src="6.jpg" alt="Fabrication Work">
+  <h3>Fabrication Work</h3>
+  <button onclick="window.location.href='fabrication.html'">Enqiury</button>
+</div>
+<div class="product">
+  <img src="14.jpeg" alt="Cement">
+  <h3>Cement</h3>
+  <p>Price: ₹400</p>
+  <input type="number" value="50" min="50">
+  <button onclick="addToCart('Cement', 400, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="11.jpg" alt="Cement Blocks">
+  <h3>Cement Blocks</h3>
+  <p>Price: ₹30</p>
+  <input type="number" value="500" min="500">
+  <button onclick="addToCart('Cement Blocks', 30, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="8.jpg" alt="Bricks">
+  <h3>Bricks</h3>
+  <p>Price: ₹8</p>
+  <input type="number" value="1000" min="1000">
+  <button onclick="addToCart('Bricks', 8, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="download.jpeg" alt="Nail">
+  <h3>Nail</h3>
+  <p>Price: ₹25/kg</p>
+  <input type="number" value="50" min="50">
+  <button onclick="addToCart('Nail', 25, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="114.jpg" alt="Pipe">
+  <h3>Pipe</h3>
+  <p>Price: ₹800</p>
+  <input type="number" value="50" min="50">
+  <button onclick="addToCart('Pipe', 800, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="117.jpeg" alt="Plier">
+  <h3>Pliers</h3>
+  <p>Price: ₹500</p>
+  <input type="number" value="10" min="10">
+  <button onclick="addToCart('Plier', 500, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="111.jpeg" alt="Screws">
+  <h3>Screws</h3>
+  <p>Price: ₹80/kg</p>
+  <input type="number" value="20" min="20">
+  <button onclick="addToCart('Screw', 80, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="115.jpeg" alt="Door Handel">
+  <h3>Door Handel</h3>
+  <p>Price: ₹350</p>
+  <input type="number" value="18" min="18">
+  <button onclick="addToCart('Handel', 350, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="116.jpeg" alt="Hanger">
+  <h3>Hanger</h3>
+  <p>Price: ₹299</p>
+  <input type="number" value="5" min="5">
+  <button onclick="addToCart('Hanger', 299, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="113.jpg" alt="Boult">
+  <h3>Boult</h3>
+  <p>Price: ₹50/kg</p>
+  <input type="number" value="20" min="20">
+  <button onclick="addToCart('Boult', 50, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="118.jpeg" alt="Tap">
+  <h3>Tap</h3>
+  <p>Price: ₹400</p>
+  <input type="number" value="15" min="15">
+  <button onclick="addToCart('Tap', 400, this)">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="119.jpeg" alt="Tank">
+  <h3>Tank</h3>
+  <p>Price: ₹5999</p>
+  <input type="number" value="10" min="10">
+  <button onclick="addToCart('Tank', 5999, this)">Add to Cart</button>
+</div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="hidden">
+<h2>Cart</h2>
+<table>
+<thead>
+  <tr>
+    <th>Item</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Total</th>
+    <th>Action</th>
+  </tr>
+  
+</thead>
+<tbody id="cartItems"></tbody>
+<tfoot>
+<tr><th colspan="3">Grand Total</th><th id="cartTotal">₹0</th></tr>
+</tfoot>
+</table>
+
+<h3>Payment Method</h3>
+<select id="paymentMode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+</select><br>
+
+<button id="checkout-btn" onclick="checkout()">Checkout & Print Receipt</button>
+</section>
+
+<section class="contact">
+  <h2>Rahul Singh Bisht</h2>
+  <p>📞 7533944147</p>
+  <p>📧 rsb6217363@gmail.com</p>
+  <p>📍 Uttarakhand, India</p>
+</section>
+
+
+
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+<h2>ADMIN PANEL</h2>
+
+<h3>Users</h3>
+<table>
+<thead>
+<tr><th>Name</th><th>Email</th><th>Contact</th><th>Role</th></tr>
+</thead>
+<tbody id="usersList"></tbody>
+</table>
+
+<h3>Orders</h3>
+<table>
+<thead>
+<tr><th>User Name</th><th>Items</th><th>Total</th><th>Payment</th></tr>
+</thead>
+<tbody id="ordersList"></tbody>
+</table>
+</section>
+
+<footer>© 2025 Mai Bhagirathi Steel</footer>
+
+<script>
+/* STORAGE INIT */
+if(!localStorage.users){
+localStorage.users=JSON.stringify([
+{name:"Admin",email:"admin@steel.com",contact:"9999999999",password:"admin123",role:"admin"}
+])
+}
+if(!localStorage.orders)localStorage.orders="[]"
+
+let cart=[]
+let currentUser=JSON.parse(localStorage.currentUser||null)
+let generatedOTP=null
+
+function showSection(id){
+  if(id === "cart" && !currentUser){
+    alert("Please login to view cart");
+    document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+    document.getElementById("login").classList.remove("hidden");
+    return;
+  }
+
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+
+  if(id === "admin") loadAdmin();
+}
+
+function signup(){
+let users=JSON.parse(localStorage.users)
+users.push({
+name:name.value,
+email:email.value,
+contact:contact.value,
+password:password.value,
+role:"user"
+})
+localStorage.users=JSON.stringify(users)
+alert("Account Created")
+showSection("login")
+}
+
+function sendOTP(){
+generatedOTP=Math.floor(100000+Math.random()*900000)
+alert("Demo OTP: "+generatedOTP)
+}
+
+function verifyOTP(){
+if(parseInt(otpInput.value)!==generatedOTP)return alert("Invalid OTP")
+login()
+}
+
+function login(){
+let users=JSON.parse(localStorage.users)
+let u=users.find(x=>x.email===loginEmail.value && x.password===loginPass.value)
+if(!u)return alert("Invalid Login")
+document.getElementById("checkout-btn").disabled = false;
+document.getElementById("checkout-btn").style.background = "green";
+
+
+currentUser=u
+localStorage.currentUser=JSON.stringify(u)
+userStatus.innerText = "Logged in as: " + u.name + " (" + u.role.toUpperCase() + ")";
+
+
+if(u.role==="admin"){
+adminLink.classList.remove("hidden")
+showSection("admin")
+}else{
+showSection("products")
+}
+}
+
+function logout(){
+localStorage.removeItem("currentUser")
+location.reload()
+document.getElementById("checkout-btn").disabled = true;
+document.getElementById("checkout-btn").style.background = "gray";
+
+}
+
+function addToCart(name,price,btn){
+let qty=parseInt(btn.previousElementSibling.value)
+let item=cart.find(i=>i.name===name)
+item?item.qty+=qty:cart.push({name,price,qty})
+renderCart()
+}
+
+/*function renderCart(){
+let total=0
+cartItems.innerHTML=cart.map(i=>{
+let sub=i.qty*i.price
+total+=sub
+return `<tr><td>${i.name}</td><td>${i.qty}</td><td>₹${i.price}</td><td>₹${sub}</td></tr>`
+}).join("")
+cartTotal.innerText="₹"+total
+}
+*/
+function renderCart(){
+  let total = 0;
+  cartItems.innerHTML = "";
+
+  cart.forEach((i, index) => {
+    let sub = i.qty * i.price;
+    total += sub;
+
+    cartItems.innerHTML += `
+      <tr>
+        <td>${i.name}</td>
+        <td>
+          <button onclick="changeQty(${index}, -1)">➖</button>
+          ${i.qty}
+          <button onclick="changeQty(${index}, 1)">➕</button>
+        </td>
+        <td>₹${i.price}</td>
+        <td>₹${sub}</td>
+        <td>
+          <button onclick="removeItem(${index})" style="background:red">❌</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  cartTotal.innerText = "₹" + total;
+}
+function checkout(){
+  if(!currentUser)return alert("Please login first")
+    if(cart.length===0)return alert("Cart empty")
+
+  let total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+  let payment = paymentMode.value;
+
+  let orders = JSON.parse(localStorage.orders);
+  orders.push({
+    userEmail: currentUser.email,
+    userName: currentUser.name,
+    items: cart,
+    total: total,
+    payment: payment,
+    date: new Date().toLocaleString()
+  });
+  localStorage.orders = JSON.stringify(orders);
+
+  let w = window.open("", "_blank");
+  w.document.write(`
+    <h2>Mai Bhagirathi Steel</h2>
+    <hr>
+    <p><b>Name:</b> ${currentUser.name}</p>
+    <p><b>User: ${currentUser.email}</b></p>
+    <p><b>Payment:</b> ${payment}</p>
+    <p><b>Date:</b> ${new Date().toLocaleString()}</p>
+    <hr>
+    ${cart.map(i=>`
+      <p>${i.name} × ${i.qty} = ₹${i.qty*i.price}</p>
+    `).join("")}
+    <hr>
+    <h3>Total: ₹${total}</h3>
+  `);
+  w.print();
+
+  cart = [];
+  renderCart();
+}
+
+window.onload = function(){
+  if(!currentUser){
+    document.getElementById("checkout-btn").disabled = true;
+    document.getElementById("checkout-btn").style.background = "gray";
+  }
+};
+/* ADMIN LOAD */
+function loadAdmin(){
+let users=JSON.parse(localStorage.users)
+usersList.innerHTML=users.map(u=>
+`<tr>
+<td>${u.name}</td>
+<td>${u.email}</td>
+<td>${u.contact}</td>
+<td>${u.role}</td>
+</tr>`
+).join("")
+
+let orders=JSON.parse(localStorage.orders)
+ordersList.innerHTML=orders.map(o=>
+`<tr>
+<td>${o.userName}</td>
+<td>${o.items.map(i=>i.name+"("+i.qty+")").join(", ")}</td>
+<td>₹${o.total}</td>
+<td>${o.payment}</td>
+</tr>`
+).join("")
+}
+function removeItem(index){
+if(confirm("Remove this item from cart?")){
+cart.splice(index, 1);
+renderCart();
+}
+}
+  
+  function changeQty(index, change){
+    cart[index].qty += change;
+    if(cart[index].qty <= 0){
+      removeItem(index);
+    } else {
+      renderCart();
+    }
+  }
+
+  /* ===== HERO SLIDER SCRIPT (FIX) ===== */
+let slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+
+function showSlide(index){
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+    if(i === index){
+      slide.classList.add("active");
+    }
+  });
+}
+
+setInterval(() => {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}, 4000); // change slide every 4 seconds
+
+
+/* SEARCH (NO SIZE CHANGE) */
+function searchProducts(){
+let value=searchBox.value.toLowerCase()
+document.querySelectorAll(".product").forEach(p=>{
+let name=p.querySelector("h3").innerText.toLowerCase()
+p.style.display=name.includes(value) ? "" : "none"
+})
+}
+</script>
+
+</body>
+</html>
